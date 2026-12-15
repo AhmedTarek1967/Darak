@@ -9,6 +9,7 @@
     <meta name="theme-color" content="#09090d">
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/demo.css">
     <script>document.documentElement.classList.add("js")</script>
   </head>
   <body>
@@ -20,8 +21,8 @@
           aria-label="ATH Studios home"><span class="brand-mark" aria-hidden="true">A</span><span>ATH<span
               class="brand-muted"> STUDIOS</span></span></a>
         <nav class="nav title-4" aria-label="Primary">
-          <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#trust">Reliability</a><a
-            href="#workflow">Workflow</a>
+          <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#demo">Demo</a><a
+            href="#trust">Reliability</a><a href="#workflow">Workflow</a>
         </nav>
         <a class="header-cta title-4" href="https://ahmedtarek1967.github.io/ATH-Studios-Portfolio/#projects">All
           projects</a>
@@ -32,9 +33,10 @@
     <div class="menu-panel" id="menu-panel">
       <a class="nav-link" style="--i:0" href="#problem">Problem</a>
       <a class="nav-link" style="--i:1" href="#how">How it works</a>
-      <a class="nav-link" style="--i:2" href="#trust">Reliability</a>
-      <a class="nav-link" style="--i:3" href="#workflow">Workflow</a>
-      <a class="nav-link" style="--i:4" href="https://ahmedtarek1967.github.io/ATH-Studios-Portfolio/#projects">All
+      <a class="nav-link" style="--i:2" href="#demo">Demo</a>
+      <a class="nav-link" style="--i:3" href="#trust">Reliability</a>
+      <a class="nav-link" style="--i:4" href="#workflow">Workflow</a>
+      <a class="nav-link" style="--i:5" href="https://ahmedtarek1967.github.io/ATH-Studios-Portfolio/#projects">All
         projects</a>
     </div>
 
@@ -49,7 +51,8 @@
             homes that fit their area, budget, rooms and payment plan. Matches arrive by email, Telegram or web chat.
           </p>
           <div class="detail-actions">
-            <a class="button button-primary button-md" href="https://github.com/AhmedTarek1967/Darak">View the code</a>
+            <a class="button button-primary button-md" href="#demo">Try the demo</a>
+            <a class="button button-quiet button-md" href="https://github.com/AhmedTarek1967/Darak">View the code</a>
             <a class="button button-quiet button-md" href="workflows/real-estate-listing-matcher-v4_0.json">Download the
               workflow</a>
           </div>
@@ -132,6 +135,62 @@
             </ul>
           </section>
 
+          <section id="demo" class="reveal">
+            <h2 class="heading-4">Try the matcher</h2>
+            <p class="body-3">Tell Darak what you want and watch it narrow down the same 200 sample listings the
+              workflow uses. The demo runs in your browser, so it works even when the n8n host is offline. In the real
+              workflow, Gemini embeddings rank the matches and Gemini writes each reason. Here the ranking is simple
+              keyword scoring and the reasons are templated.</p>
+            <div class="demo-card" style="margin-top:16px">
+              <form id="demo-form" novalidate>
+                <div class="demo-fields">
+                  <label>Name<input name="name" value="Sara" autocomplete="off" maxlength="60"></label>
+                  <label>Area<select name="area">
+                      <option>Nasr City</option>
+                      <option>Maadi</option>
+                      <option>Heliopolis</option>
+                      <option>New Cairo</option>
+                      <option>Sheikh Zayed</option>
+                      <option>Dokki</option>
+                    </select></label>
+                  <label>Budget (EGP)<input name="budget" type="number" min="1" step="50000" value="3000000"
+                      inputmode="numeric"></label>
+                  <label>Rooms (at least)<select name="rooms">
+                      <option>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                      <option>4</option>
+                    </select></label>
+                  <label>Payment<select name="plan">
+                      <option value="any">Any</option>
+                      <option value="cash">Cash</option>
+                      <option value="installments" selected>Installments</option>
+                    </select></label>
+                  <label class="wide">Notes<textarea name="notes" style="min-height:72px"
+                      maxlength="300">A quiet street near a metro station</textarea></label>
+                </div>
+                <p class="err body-6" id="demo-error" role="alert"></p>
+                <div class="demo-actions">
+                  <button class="button button-primary button-md" type="submit">Find matches</button>
+                  <button class="button button-quiet button-md" type="button" data-preset="a">Example: Nasr
+                    City</button>
+                  <button class="button button-quiet button-md" type="button" data-preset="b">Example: Maadi</button>
+                </div>
+              </form>
+              <div class="demo-out" id="demo-out" hidden>
+                <h3 class="heading-6">How the filters narrowed it down</h3>
+                <div class="funnel" id="funnel"></div>
+                <h3 class="heading-6">Matches</h3>
+                <div class="results" id="results"></div>
+                <details class="mail">
+                  <summary class="body-6">See the email Darak would send</summary>
+                  <div class="mail-body body-6" id="mail-body"></div>
+                </details>
+                <p class="demo-hint caption-1" id="demo-status" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
           <section id="trust" class="reveal">
             <h2 class="heading-4">Built to be trusted</h2>
             <ul>
@@ -170,6 +229,7 @@
           <div class="side-row title-4"><span>Category</span><span>AI &amp; Automation</span></div>
           <div class="side-row title-4"><span>Stack</span><span>n8n, Gemini, Sheets, Gmail, Telegram</span></div>
           <div class="side-row title-4"><span>Workflow</span><span>Version 4.0</span></div>
+          <div class="side-row title-4"><span>Demo</span><span>Runs in your browser</span></div>
           <div class="side-row title-4"><span>Built by</span><span>Ahmed Tarek</span></div>
           <a class="button button-primary button-md" href="https://github.com/AhmedTarek1967/Darak">View the code</a>
           <a class="button button-quiet button-md"
@@ -192,6 +252,7 @@
             href="https://github.com/AhmedTarek1967">GitHub</a></nav>
       </div>
     </footer>
+    <script src="js/demo.js"></script>
     <script src="js/detail.js"></script>
   </body>
 </html>
